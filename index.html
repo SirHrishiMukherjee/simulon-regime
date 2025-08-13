@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Life and Death : At the Brink of Type 0.8, Sir Hrishi Mukherjee</title>
+<style>
+  :root{
+    --bg: radial-gradient(1200px 900px at 50% 10%, #101525 0%, #0b0f1c 55%, #080a12 100%);
+    --ink:#e8f0ff; --muted:#a7b3cc; --dash:#8fb5ff; --map:#79ffe1; --node:#ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 0 40px rgba(255,255,255,.03);
+  }
+  *{ box-sizing:border-box } html,body{height:100%;margin:0}
+  body{
+    display:flex;flex-direction:column; background:var(--bg),#0b0f1c; color:var(--ink);
+    font-family:"Times New Roman", Times, Georgia, serif;
+  }
+
+  /* Title: Bold Roman */
+  header{ padding:22px clamp(14px,4vw,36px); display:flex; justify-content:center }
+  h1{
+    font-weight:700; font-size:clamp(28px,4vw,42px); margin:0; line-height:1.1; letter-spacing:.5px;
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08); padding:.35rem 1rem; border-radius:16px; box-shadow:var(--shadow);
+    text-align:center;
+  }
+
+  .stage{ flex:1; display:grid; place-items:center; padding:clamp(10px,3vw,28px) }
+  .frame{ width:min(1100px,92vw); aspect-ratio:16/10 }
+  svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 18px 42px rgba(0,0,0,.55)) }
+
+  .square-edge{ stroke:var(--dash); stroke-width:6; stroke-dasharray:14 12; fill:none; filter:url(#edgeGlow); opacity:.95 }
+  .square-edge.outer{ stroke-width:7; stroke-dasharray:16 12 }
+  .map-edge{ stroke:var(--map); stroke-width:5; stroke-dasharray:10 8; fill:none; filter:url(#mapGlow); opacity:.95 }
+
+  .node-dot{ fill:var(--node); stroke:#9cc6ff; stroke-width:3; filter:url(#nodeGlow) }
+  .label{
+    font-weight:700; font-size:clamp(13px,2.1vw,19px); fill:var(--ink);
+    paint-order:stroke; stroke:rgba(0,0,0,.55); stroke-width:3px;
+  }
+
+  footer{ padding:8px 16px 18px; color:var(--muted) }
+  .types{
+    margin:0 auto; width:min(1100px,92vw);
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08); border-radius:16px; box-shadow:var(--shadow); padding:14px 18px;
+  }
+  .types h3{ margin:0 0 6px; font-size:16px; font-weight:700 }
+  .types ul{ margin:6px 0 0 18px; padding:0 }
+  .types li{ margin:4px 0; line-height:1.35; font-weight:700 }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Life and Death : At the Brink of Type 0.8, Sir Hrishi Mukherjee</h1>
+  </header>
+
+  <div class="stage">
+    <div class="frame">
+      <svg viewBox="0 0 1200 760" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">Dual Dotted Squares with Vertex Mappings</title>
+        <desc id="svgDesc">Outer and inner dashed squares with bold Roman vertex labels and dashed mappings AR→Judgement, AN→Justice, SL→Guilt, TW→Denial.</desc>
+
+        <defs>
+          <filter id="edgeGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#8fb5ff" flood-opacity=".5"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#79ffe1" flood-opacity=".22"/>
+          </filter>
+          <filter id="mapGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#79ffe1" flood-opacity=".55"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#8ff7e8" flood-opacity=".25"/>
+          </filter>
+          <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff" flood-opacity=".9"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#79ffe1" flood-opacity=".35"/>
+          </filter>
+        </defs>
+
+        <!-- Outer dashed square -->
+        <rect class="square-edge outer" x="150" y="120" width="900" height="520" rx="10" ry="10"/>
+
+        <!-- Inner dashed square -->
+        <rect class="square-edge" x="380" y="220" width="440" height="320" rx="10" ry="10"/>
+
+        <!-- ===== Outer vertices ===== -->
+        <!-- Top-left: Authoritarian Regime (label moved INSIDE to avoid clipping) -->
+        <g transform="translate(150,120)">
+          <circle class="node-dot" r="12"/>
+          <text class="label" text-anchor="start" dx="18" dy="-14">Authoritarian Regime</text>
+        </g>
+
+        <!-- Top-right: Anarchy -->
+        <g transform="translate(1050,120)">
+          <circle class="node-dot" r="12"/>
+          <text class="label" text-anchor="end" dx="-18" dy="-14">Anarchy</text>
+        </g>
+
+        <!-- Bottom-right: Supreme Leader -->
+        <g transform="translate(1050,640)">
+          <circle class="node-dot" r="12"/>
+          <text class="label" text-anchor="end" dx="-18" dy="26">Supreme Leader</text>
+        </g>
+
+        <!-- Bottom-left: Tribal Warfare (label moved INSIDE) -->
+        <g transform="translate(150,640)">
+          <circle class="node-dot" r="12"/>
+          <text class="label" text-anchor="start" dx="18" dy="26">Tribal Warfare</text>
+        </g>
+
+        <!-- ===== Inner vertices ===== -->
+        <!-- Top-left: Judgement -->
+        <g transform="translate(380,220)">
+          <circle class="node-dot" r="10"/>
+          <text class="label" text-anchor="start" dx="18" dy="-12">Judgement</text>
+        </g>
+
+        <!-- Top-right: Justice -->
+        <g transform="translate(820,220)">
+          <circle class="node-dot" r="10"/>
+          <text class="label" text-anchor="end" dx="-18" dy="-12">Justice</text>
+        </g>
+
+        <!-- Bottom-right: Guilt -->
+        <g transform="translate(820,540)">
+          <circle class="node-dot" r="10"/>
+          <text class="label" text-anchor="end" dx="-18" dy="24">Guilt</text>
+        </g>
+
+        <!-- Bottom-left: Denial -->
+        <g transform="translate(380,540)">
+          <circle class="node-dot" r="10"/>
+          <text class="label" text-anchor="start" dx="18" dy="24">Denial</text>
+        </g>
+
+        <!-- ===== Mappings (dashed) ===== -->
+        <!-- AR -> Judgement -->
+        <line class="map-edge" x1="150" y1="120" x2="380" y2="220" />
+        <!-- AN -> Justice -->
+        <line class="map-edge" x1="1050" y1="120" x2="820" y2="220" />
+        <!-- SL -> Guilt -->
+        <line class="map-edge" x1="1050" y1="640" x2="820" y2="540" />
+        <!-- TW -> Denial -->
+        <line class="map-edge" x1="150" y1="640" x2="380" y2="540" />
+      </svg>
+    </div>
+  </div>
+
+  <footer>
+    <div class="types">
+      <h3>Types of Regimes:</h3>
+      <ul>
+        <li>Stronghold Regime</li>
+        <li>Delicate Regime</li>
+        <li>Pervasive Regime</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
